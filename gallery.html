@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Stellar Smiles Dentists' Clinic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .page-header {
+            padding: 150px 5% 50px 5%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--bg-light) 100%);
+            text-align: center;
+        }
+        .gallery-grid {
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            position: relative;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(43,138,142,0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(43, 138, 142, 0.2);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        .gallery-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(10px);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container container">
+            <a href="index.html" class="logo"><ion-icon name="medical-outline" class="logo-icon"></ion-icon> Stellar Smiles</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <a href="contact.html#book" class="btn btn-nav">Book Your Appointment</a>
+            <button class="menu-toggle"><ion-icon name="menu-outline"></ion-icon></button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html#book" class="btn btn-mobile">Book Your Appointment</a>
+    </div>
+
+    <header class="page-header">
+        <h1>Tour Our Clinic</h1>
+        <p>A pristine, spa-like environment designed for your comfort and safety.</p>
+    </header>
+
+    <main class="gallery-grid container">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800" alt="Calming Waiting Area">
+            <span class="gallery-caption">Calming Waiting Area</span>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800" alt="State-of-the-Art Treatment Room">
+            <span class="gallery-caption">State-of-the-Art Treatment Room</span>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1598256989800-fea5f00da06c?auto=format&fit=crop&q=80&w=800" alt="Hygienic Sterilization Bay">
+            <span class="gallery-caption">Hygienic Sterilization Bay</span>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1606265752439-16e8b28f1def?auto=format&fit=crop&q=80&w=800" alt="Our Gentle Team">
+            <span class="gallery-caption">Friendly and Gentle Team</span>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=800" alt="Patient Consultation Room">
+            <span class="gallery-caption">Patient Consultation Room</span>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800" alt="Relaxing Patient Chair">
+            <span class="gallery-caption">Relaxing Patient Chair</span>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><ion-icon name="medical-outline"></ion-icon> Stellar Smiles</a>
+                <p>Your sanctuary for painless, premium dental care.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><ion-icon name="location-outline"></ion-icon> 123 Tranquil Lane, Wellness City</p>
+                <p><ion-icon name="call-outline"></ion-icon> (555) 123-4567</p>
+                <p><ion-icon name="mail-outline"></ion-icon> hello@stellarsmiles.clinic</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Stellar Smiles Dentists' Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.querySelector('.menu-toggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const icon = menuBtn.querySelector('ion-icon');
+            icon.setAttribute('name', mobileMenu.classList.contains('active') ? 'close-outline' : 'menu-outline');
+        });
+    </script>
+</body>
+</html>

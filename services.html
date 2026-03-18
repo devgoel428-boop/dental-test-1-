@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Stellar Smiles Dentists' Clinic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .page-header {
+            padding: 150px 5% 50px 5%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--bg-light) 100%);
+            text-align: center;
+        }
+        .services-list {
+            padding: 4rem 5%;
+            display: grid;
+            gap: 4rem;
+        }
+        .service-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        @media (min-width: 768px) {
+            .service-row { grid-template-columns: 1fr 1fr; }
+            .service-row:nth-child(even) .service-img { order: 2; }
+        }
+        .service-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container container">
+            <a href="index.html" class="logo"><ion-icon name="medical-outline" class="logo-icon"></ion-icon> Stellar Smiles</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html" class="active">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <a href="contact.html#book" class="btn btn-nav">Book Your Appointment</a>
+            <button class="menu-toggle"><ion-icon name="menu-outline"></ion-icon></button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html#book" class="btn btn-mobile">Book Your Appointment</a>
+    </div>
+
+    <header class="page-header">
+        <h1>Our Calming Dental Services</h1>
+        <p>Comprehensive care tailored for your comfort and safety.</p>
+    </header>
+
+    <main class="services-list container">
+        <div class="service-row">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1598256989474-9b57088bcf33?auto=format&fit=crop&q=80&w=800" alt="General Dentistry in a clean room">
+            </div>
+            <div class="service-details">
+                <h2>General Dentistry</h2>
+                <p>Routine cleanings, digital X-rays, and preventative care designed to keep your natural smile healthy for life. We use ultra-quiet tools and offer noise-canceling headphones during your procedure to ensure complete relaxation.</p>
+                <ul class="features-list">
+                    <li><ion-icon name="checkmark-circle-outline"></ion-icon> Preventative exams</li>
+                    <li><ion-icon name="checkmark-circle-outline"></ion-icon> Pain-free cleanings</li>
+                    <li><ion-icon name="checkmark-circle-outline"></ion-icon> Gentle cavity fillings</li>
+                </ul>
+                <a href="contact.html#book" class="btn btn-primary mt-4">Book Now</a>
+            </div>
+        </div>
+
+        <div class="service-row">
+            <div class="service-details">
+                <h2>Cosmetic Dentistry</h2>
+                <p>Achieve the smile of your dreams effortlessly. From professional whitening to flawless porcelain veneers, we craft beautiful smiles that boost your confidence safely and predictably.</p>
+                <ul class="features-list">
+                    <li><ion-icon name="checkmark-circle-outline"></ion-icon> Professional Whitening</li>
+                    <li><ion-icon name="checkmark-circle-outline"></ion-icon> Custom Veneers</li>
+                    <li><ion-icon name="checkmark-circle-outline"></ion-icon> Complete Smile Makeovers</li>
+                </ul>
+                <a href="contact.html#book" class="btn btn-primary mt-4">Book Now</a>
+            </div>
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1606265752439-16e8b28f1def?auto=format&fit=crop&q=80&w=800" alt="Cosmetic Dentistry">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><ion-icon name="medical-outline"></ion-icon> Stellar Smiles</a>
+                <p>Your sanctuary for painless, premium dental care.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><ion-icon name="location-outline"></ion-icon> 123 Tranquil Lane, Wellness City</p>
+                <p><ion-icon name="call-outline"></ion-icon> (555) 123-4567</p>
+                <p><ion-icon name="mail-outline"></ion-icon> hello@stellarsmiles.clinic</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Stellar Smiles Dentists' Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.querySelector('.menu-toggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const icon = menuBtn.querySelector('ion-icon');
+            icon.setAttribute('name', mobileMenu.classList.contains('active') ? 'close-outline' : 'menu-outline');
+        });
+    </script>
+</body>
+</html>
